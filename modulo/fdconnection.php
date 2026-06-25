@@ -7,7 +7,6 @@ class FDConnection
     private static $pass = "";
     private static $con = null;
 
-    // Construtor privado/bloqueado para ninguém dar "new Conexao()" igual no Delphi
     public function __construct()
     {
         throw new \Exception('Not implemented');

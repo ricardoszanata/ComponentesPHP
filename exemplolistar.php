@@ -1,5 +1,6 @@
 <?php
 // Inclui as classes criadas
+// mesma coisa que o alt+F11 do Delphi
 require_once './modulo/fdconnection.php';
 require_once './modulo/fdquery.php';
 require_once './modulo/datasource.php';
@@ -19,7 +20,7 @@ $queryLanches->Open();
 $dsLanches = new DataSource($queryLanches);
 
 // 5. Exibe visualmente como uma Grid na página!
-//$dsLanches->renderAsGrid();
+$dsLanches->renderAsGrid();
 
-// 6. Exibe visualmente como uma Lista na página!
+// 6. Exibe visualmente como uma ListView na página!
 $dsLanches->renderAsListView('nome');

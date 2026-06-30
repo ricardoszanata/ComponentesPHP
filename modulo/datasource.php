@@ -1,30 +1,37 @@
 <?php
 
-class DataSource {
+class DataSource
+{
     private $fdQuery;
 
     // Vincula diretamente ao FDQuery (Propriedade DataSet do DataSource no Delphi)
-    public function __construct(FDQuery $query) {
+    public function __construct(FDQuery $query)
+    {
         $this->fdQuery = $query;
     }
 
     // Consome visualmente via Grid (Tabela HTML)
-    public function renderAsGrid() {
+    public function renderAsGrid()
+    {
         $dados = $this->fdQuery->fields;
 
         if (empty($dados)) {
-            echo "<p>Nenhum registro encontrado no DataSource.</p>";
+            echo '<div class="container mt-3">';
+            echo '<p>Nenhum registro encontrado no DataSource.</p>';
             return;
         }
 
-        echo "<table border='1' style='border-collapse: collapse; width: 100%; text-align: left;'>";
-        
+        echo '<table class="table table-striped">';
+
         // 1. Monta o cabeçalho (Field Editor) dinamicamente usando as chaves do array
-        echo "<tr style='background-color: #f2f2f2;'>";
+        echo '<thead>';
+        echo '<tr>';
         foreach (array_keys($dados[0]) as $coluna) {
             echo "<th>" . strtoupper($coluna) . "</th>";
         }
         echo "</tr>";
+        echo "</thead>";
+        echo "<tbody>";
 
         // 2. Monta as linhas da tabela (os registros da memória)
         foreach ($dados as $linha) {
@@ -36,18 +43,21 @@ class DataSource {
         }
 
         echo "</table>";
+        echo '</div>';
     }
-    
+
     // Consome visualmente via ListView (Lista HTML)
-    public function renderAsListView($campoExibicao) {
+    public function renderAsListView($campoExibicao)
+    {
         $dados = $this->fdQuery->fields;
-        
-        echo "<ul>";
+        echo '<div class="container mt-3">';
+        echo '<ul class="list-group list-group-flush">';
         foreach ($dados as $linha) {
             if (isset($linha[$campoExibicao])) {
-                echo "<li>" . $linha[$campoExibicao] . "</li>";
+                echo '<li class="list-group-item">' . $linha[$campoExibicao] . '</li>';
             }
         }
-        echo "</ul>";
+        echo '</ul>';
+        echo '</div>';
     }
 }

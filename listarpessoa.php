@@ -23,4 +23,4 @@ $dsPessoas = new DataSource($queryPessoas);
 $dsPessoas->renderAsGrid();
 
 // 6. Exibe visualmente como uma ListView na página!
-$dsPessoas->renderAsListView('nome');
+$dsPessoas->renderAsListView('email');

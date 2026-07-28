@@ -60,4 +60,31 @@ class DataSource
         echo '</ul>';
         echo '</div>';
     }
+
+    //Consome visualmente via Card (Cartão de apresentação)
+    public function renderAsCard()
+    {
+        $dados = $this->fdQuery->fields;
+
+        if (empty($dados)) {
+            echo '<div class="container mt-3">';
+            echo '<p>Nenhum registro encontrado no DataSource.</p>';
+            return;
+        }
+        echo '<div class="container mt-3">';
+        echo '<div class="row">';
+        foreach ($dados as $linha) {
+            echo '<div class="card m-1" style="width: 18rem;">';
+            echo '<img src="..." class="card-img-top" alt="...">';
+            echo '<div class="card-body">';
+
+            echo '<h5 class="card-title">' . $linha['nome'] . '</h5>';
+            echo '<p class="card-text">R$ ' . number_format($linha['preco'], 2, ',', '.') . '</p>';
+            echo '<a href="#" class="btn btn-outline-info">🛒</a>';
+            echo '</div>';
+            echo '</div>';
+        }
+        echo '</div>';
+        echo '</div>';
+    }
 }

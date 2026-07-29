@@ -38,7 +38,7 @@ $dsLanches = new DataSource($queryLanches);
         // 6. Exibe visualmente como uma ListView na página!
         $dsLanches->renderAsListView('nome');
 
-        // 7. Exibe visualmente como um Card na página!
+        //7. Exibe visualmente um conjunto de Cards na página!
         $dsLanches->renderAsCard();
         ?>
     </div>
